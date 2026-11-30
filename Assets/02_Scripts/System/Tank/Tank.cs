@@ -35,7 +35,7 @@ namespace TankAttack
             InitTankIdentity();
         }
 
-        private void OnDestroy()
+        private void OnApplicationQuit()
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

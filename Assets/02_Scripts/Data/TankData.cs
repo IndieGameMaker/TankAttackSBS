@@ -27,4 +27,5 @@ public class TankData : ScriptableObject
 
     [Header("Health Stats")] 
     public float maxHp = 100.0f;
+    public float respawnTime = 3.0f;
 }

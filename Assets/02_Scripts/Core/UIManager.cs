@@ -10,9 +10,13 @@ namespace TankAttack
     {
         public static UIManager Instance { get; private set; }
 
-        [Header("UI")] 
+        [Header("CrossHair UI")] 
         public Image crossHair;
         public TextMeshProUGUI distanceText;
+
+        [Header("Health UI")] 
+        public TextMeshProUGUI nickNameText;
+        public Image hpBar;
 
         private void Awake()
         {
@@ -43,6 +47,16 @@ namespace TankAttack
         public void SetTargetDistance(float distance)
         {
             distanceText.text = $"{distance:000}m";
+        }
+
+        public void SetLocalPlayerNickName(string nickName)
+        {
+            nickNameText.text = nickName;
+        }
+
+        public void SetLocalPlayerHp(float currHp, float maxHp)
+        {
+            hpBar.fillAmount = currHp / maxHp;
         }
         #endregion
     }
