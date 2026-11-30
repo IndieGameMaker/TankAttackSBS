@@ -26,6 +26,11 @@ namespace TankAttack
             Debug.Log($"피격: {damage}");
             _currHp -= damage;
 
+            if (_isMine)
+            {
+                UIManager.Instance.SetLocalPlayerHp(_currHp, _tankData.maxHp);
+            }
+
             if (_currHp <= 0.0f)
             {
                 Die(actorNumber);
@@ -49,6 +54,11 @@ namespace TankAttack
             transform.position = pos;
             // Hp 초기화
             _currHp = _tankData.maxHp;
+
+            if (_isMine)
+            {
+                UIManager.Instance.SetLocalPlayerHp(_currHp, _tankData.maxHp);
+            }
 
             yield return new WaitForSeconds(2.0f);
             // Tank Visible 

@@ -51,6 +51,9 @@ namespace TankAttack
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;              
             
+            // Local Player NickName 설정
+            UIManager.Instance.SetLocalPlayerNickName(photonView.Owner.NickName);
+            
             // 엔진음 시작
             AudioManager.Instance.StartEngineSound();
         }
