@@ -7,7 +7,8 @@ namespace TankAttack
     public class TankHUD : MonoBehaviour
     {
         [SerializeField] private GameObject _hudPrefab;
-
+        [SerializeField] private Vector3 _offset = new Vector3(0f, 10f, 0f);
+        
         private Transform _hudCanvas;
         private Transform _hudInstance;
 
@@ -29,6 +30,24 @@ namespace TankAttack
             _mainCamera = Camera.main;
             // HUD 프리팹 생성
             _hudInstance = Instantiate(_hudPrefab, _hudCanvas).transform;
+        }
+
+        private void LateUpdate()
+        {
+            Vector3 tankPos = transform.position + _offset;
+            // 탱크의 월드좌표를 스크린 좌표로 변환
+            Vector3 screenPos = _mainCamera.WorldToScreenPoint(tankPos);
+            _hudInstance.position = screenPos;
+            
+            IsInsideView(tankPos);
+        }
+        
+        // 카메라 시야에 있는 탱크인지 여부를 확인
+        private bool IsInsideView(Vector3 pos)
+        {
+            Vector3 viewPortPos = _mainCamera.WorldToViewportPoint(pos); // (0, 0) ~ (1, 1)
+            Debug.Log(viewPortPos);
+            return true;
         }
     }
 }

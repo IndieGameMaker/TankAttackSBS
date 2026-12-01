@@ -1190,6 +1190,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TankAttack.TankHUD
   _hudPrefab: {fileID: 4506817270072859939, guid: bcc14b962b4e548d4b90ad7b07f90c88, type: 3}
+  _offset: {x: 0, y: 10, z: 0}
 --- !u!1 &8891236404934724506
 GameObject:
   m_ObjectHideFlags: 0
