@@ -35,11 +35,23 @@ namespace TankAttack
         private void LateUpdate()
         {
             Vector3 tankPos = transform.position + _offset;
+
+            if (IsInsideView(tankPos))
+            {
+                _hudInstance.gameObject.SetActive(true);
+                DrawHUD(tankPos);
+            }
+            else
+            {
+                _hudInstance.gameObject.SetActive(false);
+            }
+        }
+
+        private void DrawHUD(Vector3 pos)
+        {
             // 탱크의 월드좌표를 스크린 좌표로 변환
-            Vector3 screenPos = _mainCamera.WorldToScreenPoint(tankPos);
-            _hudInstance.position = screenPos;
-            
-            IsInsideView(tankPos);
+            Vector3 screenPos = _mainCamera.WorldToScreenPoint(pos);
+            _hudInstance.position = screenPos;            
         }
         
         // 카메라 시야에 있는 탱크인지 여부를 확인
