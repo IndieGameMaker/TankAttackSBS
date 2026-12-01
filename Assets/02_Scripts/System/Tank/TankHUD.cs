@@ -16,6 +16,7 @@ namespace TankAttack
         private Image _hpBar;
         
         private Camera _mainCamera;
+        private CanvasGroup _canvasGroup;
 
         public void Init(Tank tank, string nickName, TankHealth tankHealth)
         {
@@ -30,6 +31,14 @@ namespace TankAttack
             _mainCamera = Camera.main;
             // HUD 프리팹 생성
             _hudInstance = Instantiate(_hudPrefab, _hudCanvas).transform;
+            _canvasGroup = _hudInstance.GetComponent<CanvasGroup>();
+            _hudInstance.SetAsFirstSibling(); // 생성한 RemotePlayer HP 객체를 제일 위로 올린다.
+            
+            // UI 연결
+            _hpBar = _hudInstance.Find("Base/Hpbar - FG").GetComponent<Image>();
+            _nickName = _hudInstance.Find("Base/NickName").GetComponent<TextMeshProUGUI>();
+            
+            _nickName.text = nickName;
         }
 
         private void LateUpdate()
@@ -38,12 +47,12 @@ namespace TankAttack
 
             if (IsInsideView(tankPos))
             {
-                _hudInstance.gameObject.SetActive(true);
+                _canvasGroup.alpha = 1f;
                 DrawHUD(tankPos);
             }
             else
             {
-                _hudInstance.gameObject.SetActive(false);
+                _canvasGroup.alpha = 0f;
             }
         }
 
