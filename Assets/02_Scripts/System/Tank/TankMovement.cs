@@ -68,15 +68,17 @@ namespace TankAttack
             }
             else
             {
+                // 한번에 멀리 떨어진 경우(리스폰) 보간하지 않고 바로 이동처리
                 if ((_networkPosition - transform.position).sqrMagnitude > 3.0f*3.0f)
                 {
                     transform.position = _networkPosition;
+                    transform.rotation = _networkRotation;
                 }
                 else
                 {
                     // 위치 보정 작업
                     transform.position = Vector3.Lerp(transform.position, _networkPosition, Time.deltaTime * 10.0f);
-                    transform.rotation = Quaternion.Lerp(transform.rotation, _networkRotation, Time.deltaTime * 10.0f);
+                    transform.rotation = Quaternion.Slerp(transform.rotation, _networkRotation, Time.deltaTime * 10.0f);
                 }
             }
         }
