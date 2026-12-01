@@ -46,8 +46,12 @@ namespace TankAttack
         private bool IsInsideView(Vector3 pos)
         {
             Vector3 viewPortPos = _mainCamera.WorldToViewportPoint(pos); // (0, 0) ~ (1, 1)
-            Debug.Log(viewPortPos);
-            return true;
+
+            return viewPortPos.z > 0
+                   && viewPortPos.x > 0.01f
+                   && viewPortPos.x < 0.99f
+                   && viewPortPos.y > 0.01f
+                   && viewPortPos.y < 0.99f;
         }
     }
 }
