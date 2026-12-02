@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace TankAttack
 {
@@ -13,6 +15,11 @@ namespace TankAttack
         
         private List<MeshRenderer> _renderers = new();
 
+        // 피격 이벤트 선언
+        public event Action<float> OnTakeDamage;  // _currHp
+        public event Action OnDie;
+        public event Action OnRespawn;
+        
         public void Init(Tank tank)
         {
             _tankData = tank.TankData;
