@@ -21,13 +21,16 @@ namespace TankAttack
         private float _lastFireTime;
 
         private CinemachineImpulseSource _impulseSource;
+        private Rigidbody _rb;
         
         public void Init(Tank tank)
         {
             _tankData = tank.TankData;
             _inputManager = tank.Input;
             _isMine = tank.IsMine;
+            
             _impulseSource = GetComponent<CinemachineImpulseSource>();
+            _rb = GetComponent<Rigidbody>();
         }
 
         private void OnEnable()
@@ -54,6 +57,8 @@ namespace TankAttack
                 AudioManager.Instance.PlayFireSfx();
                 // 발사 반동 효과
                 _impulseSource.GenerateImpulse(Random.Range(0.2f, 1.0f));
+                
+                _rb.AddForceAtPosition(Vector3.up * 2000f, transform.position + (transform.forward * 7.0f), ForceMode.Impulse);
             }
         }
         
