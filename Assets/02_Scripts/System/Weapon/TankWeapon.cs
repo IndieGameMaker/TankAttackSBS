@@ -58,7 +58,7 @@ namespace TankAttack
                 // 발사 반동 효과
                 _impulseSource.GenerateImpulse(Random.Range(0.2f, 1.0f));
                 
-                _rb.AddForceAtPosition(Vector3.up * 2000f, transform.position + (transform.forward * 7.0f), ForceMode.Impulse);
+                _rb.AddForceAtPosition(Vector3.up * 7000f, transform.position + (transform.forward * 7.0f), ForceMode.Impulse);
             }
         }
         
