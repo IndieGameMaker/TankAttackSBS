@@ -12,6 +12,7 @@ namespace TankAttack
 
         [Header("CrossHair UI")] 
         public Image crossHair;
+        public Image reloadBar;
         public TextMeshProUGUI distanceText;
 
         [Header("Health UI")] 
@@ -57,6 +58,11 @@ namespace TankAttack
         public void SetLocalPlayerHp(float currHp, float maxHp)
         {
             hpBar.fillAmount = currHp / maxHp;
+        }
+
+        public void UpdataReloadBar(float progress) // 0.0f ~ 1.0f
+        {
+            reloadBar.fillAmount = progress;
         }
         #endregion
     }
