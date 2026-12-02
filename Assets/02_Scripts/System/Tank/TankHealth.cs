@@ -35,6 +35,9 @@ namespace TankAttack
             Debug.Log($"피격: {damage}");
             _currHp -= damage;
 
+            // 피격 이벤트 발생
+            OnTakeDamage?.Invoke(_currHp);
+            
             if (_isMine)
             {
                 UIManager.Instance.SetLocalPlayerHp(_currHp, _tankData.maxHp);
@@ -48,9 +51,10 @@ namespace TankAttack
 
         private void Die(int actorNumber)
         {
-            Debug.Log($"사망 : {actorNumber}");
-            SetTankVisible(false);
+            // Debug.Log($"사망 : {actorNumber}");
+            OnDie?.Invoke();
             
+            SetTankVisible(false);
             StartCoroutine(Respawn());
         }
 
@@ -79,6 +83,8 @@ namespace TankAttack
             yield return new WaitForSeconds(2.0f);
             // Tank Visible 
             SetTankVisible(true);
+            
+            OnRespawn?.Invoke();
         }
         
         // 탱크의 랜더러를 활성화/비활성화 메서드
