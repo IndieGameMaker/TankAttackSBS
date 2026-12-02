@@ -18,6 +18,8 @@ namespace TankAttack
         private Camera _mainCamera;
         private CanvasGroup _canvasGroup;
 
+        private bool _isDie;
+
         public void Init(Tank tank, string nickName, TankHealth tankHealth)
         {
             if (tank.IsMine)
@@ -51,9 +53,14 @@ namespace TankAttack
                 _hpBar.fillAmount = currHp / tank.TankData.maxHp;
             };
             
-            tankHealth.OnDie += () => {_canvasGroup.alpha = 0f;};
+            tankHealth.OnDie += () =>
+            {
+                _isDie = true;
+                _canvasGroup.alpha = 0f;
+            };
             tankHealth.OnRespawn += () =>
             {
+                _isDie = false;
                 _canvasGroup.alpha = 1f;
                 _hpBar.fillAmount = 1f;
             };
@@ -61,6 +68,8 @@ namespace TankAttack
 
         private void LateUpdate()
         {
+            if (_isDie) return;
+            
             Vector3 tankPos = transform.position + _offset;
 
             if (IsInsideView(tankPos))
