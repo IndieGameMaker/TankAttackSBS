@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -100,6 +101,14 @@ namespace TankAttack
                    && viewPortPos.x < 0.99f
                    && viewPortPos.y > 0.01f
                    && viewPortPos.y < 0.99f;
+        }
+
+        private void OnDestroy()
+        {
+            if (_hudInstance != null)
+            {
+                Destroy(_hudInstance.gameObject);
+            }
         }
     }
 }
