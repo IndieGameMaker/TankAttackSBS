@@ -26,6 +26,9 @@ namespace TankAttack
                 return;
             }
             
+            // TankHealth 이벤트 구독
+            BindingEvents(tank, tankHealth);
+            
             // Canvas 연결
             _hudCanvas = GameObject.Find("Canvas").transform;
             _mainCamera = Camera.main;
@@ -39,6 +42,21 @@ namespace TankAttack
             _nickName = _hudInstance.Find("Base/NickName").GetComponent<TextMeshProUGUI>();
             
             _nickName.text = nickName;
+        }
+
+        private void BindingEvents(Tank tank, TankHealth tankHealth)
+        {
+            tankHealth.OnTakeDamage += currHp =>
+            {
+                _hpBar.fillAmount = currHp / tank.TankData.maxHp;
+            };
+            
+            tankHealth.OnDie += () => {_canvasGroup.alpha = 0f;};
+            tankHealth.OnRespawn += () =>
+            {
+                _canvasGroup.alpha = 1f;
+                _hpBar.fillAmount = 1f;
+            };
         }
 
         private void LateUpdate()
