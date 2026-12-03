@@ -4,11 +4,13 @@ public class Cannon : MonoBehaviour
 {
     private TankData _tankData;
     private int _actorNumber;
+    private bool _isMine;
 
-    public void Init(TankData tankData, int actorNumber)
+    public void Init(TankData tankData, int actorNumber, bool isMine)
     {
         _tankData = tankData;
         _actorNumber = actorNumber;
+        _isMine = isMine;
     }
     
     private void Start()

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Photon.Pun;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -30,6 +31,7 @@ namespace TankAttack
             _rb  = GetComponent<Rigidbody>();
         }
 
+        [PunRPC]
         public void TakeDamage(float damage, int actorNumber)
         {
             Debug.Log($"피격: {damage}");
