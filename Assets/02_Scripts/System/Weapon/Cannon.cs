@@ -1,3 +1,4 @@
+using Photon.Pun;
 using UnityEngine;
 
 public class Cannon : MonoBehaviour
@@ -21,8 +22,17 @@ public class Cannon : MonoBehaviour
 
     private void OnCollisionEnter(Collision coll)
     {
-        coll.gameObject.GetComponent<IDamageable>()?.TakeDamage(_tankData.cannonDamage, _actorNumber);
+        // coll.gameObject.GetComponent<IDamageable>()?.TakeDamage(_tankData.cannonDamage, _actorNumber);
 
+        if (coll.gameObject.CompareTag(TagNames.tank))
+        {
+            var targetPV = coll.gameObject.GetComponent<PhotonView>();
+            if (targetPV != null && _isMine)
+            {
+                targetPV.RPC("TakeDamage", RpcTarget.AllViaServer, _tankData.cannonDamage, _actorNumber);
+            }
+        }
+        
         // if (coll.gameObject.TryGetComponent<IDamageable>(out var damageable))
         // {
         //     damageable.TakeDamage(_tankData.cannonDamage);
