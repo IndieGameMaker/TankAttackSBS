@@ -33,12 +33,6 @@ public class Cannon : MonoBehaviour
             }
         }
         
-        // if (coll.gameObject.TryGetComponent<IDamageable>(out var damageable))
-        // {
-        //     damageable.TakeDamage(_tankData.cannonDamage);
-        // }
-        
-        
         var effect = Instantiate(_tankData.explosionPrefab, coll.contacts[0].point, Quaternion.identity);
         Destroy(effect, 5f);
         Destroy(gameObject);
