@@ -85,7 +85,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         // 씬 로딩
         if (PhotonNetwork.IsMasterClient)
         {
-            PhotonNetwork.LoadLevel("BattleScene");
+            PhotonNetwork.LoadLevel("BattleField");
         }
     }
 
