@@ -1,0 +1,37 @@
+using Photon.Pun;
+using UnityEngine;
+
+namespace TankAttack
+{
+    public class GameManager : MonoBehaviour
+    {
+        public static GameManager Instance { get; private set; }
+
+        private const string TankPrefabName = "Tank";
+        
+        private void Awake()
+        {
+            if (Instance == null)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+
+        private void Start()
+        {
+            SpawnTank();
+        }
+        
+        private void SpawnTank()
+        {
+            // 생성할 위치 좌표
+            Vector3 pos = new Vector3(Random.Range(-100f, 100f), 10.0f, Random.Range(-100f, 100f));
+            // 네트워크 탱크 생성
+            PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);            
+        }
+    }
+}
