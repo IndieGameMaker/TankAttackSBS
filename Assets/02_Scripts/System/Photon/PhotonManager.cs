@@ -2,12 +2,12 @@ using System;
 using UnityEngine;
 using Photon.Pun;
 using Photon.Realtime;
+using TankAttack;
 using Random = UnityEngine.Random;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
 {
     [SerializeField] private string _gameVersion = "1.0";
-    [SerializeField] private string _nickName = "Zackiller";
     [SerializeField] private byte _maxPlayers = 20;
     
     private const string TankPrefabName = "Tank";
@@ -15,9 +15,17 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     private void Awake()
     {
         PhotonNetwork.GameVersion = _gameVersion;
-        PhotonNetwork.NickName = _nickName;
+        //PhotonNetwork.NickName = _nickName;
         // 방장이 새로운 씬을 로딩하면 해당 룸에 있는 모든 클라이언트가 자동으로 해당 씬이 로딩
         PhotonNetwork.AutomaticallySyncScene = true;
+
+        GameEvents.OnLoginRequest += HandleLoginRequest;
+    }
+
+    private void HandleLoginRequest(string nickName)
+    {
+        PhotonNetwork.NickName = nickName;
+        PhotonNetwork.JoinRandomRoom();
     }
 
     private void Start()
@@ -39,7 +47,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         Debug.Log("로비에 입장 완료");
         // 미리 생성된 방에 랜덤하게 입장 요청
-        PhotonNetwork.JoinRandomRoom();
+        // PhotonNetwork.JoinRandomRoom();
     }
 
     public override void OnJoinRandomFailed(short returnCode, string message)
@@ -70,9 +78,15 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         Debug.Log(PhotonNetwork.CurrentRoom.PlayerCount);
         
         // 생성할 위치 좌표
-        Vector3 pos = new Vector3(Random.Range(-100f, 100f), 10.0f, Random.Range(-100f, 100f));
+        // Vector3 pos = new Vector3(Random.Range(-100f, 100f), 10.0f, Random.Range(-100f, 100f));
         // 네트워크 탱크 생성
-        PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);
+        // PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);
+        
+        // 씬 로딩
+        if (PhotonNetwork.IsMasterClient)
+        {
+            PhotonNetwork.LoadLevel("BattleScene");
+        }
     }
 
     #endregion

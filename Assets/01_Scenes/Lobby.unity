@@ -149,7 +149,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PhotonManager
   _gameVersion: 1.0
-  _nickName: Zackiller
   _maxPlayers: 20
 --- !u!4 &15697197
 Transform:
@@ -1982,7 +1981,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 2047588896}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1953364961
