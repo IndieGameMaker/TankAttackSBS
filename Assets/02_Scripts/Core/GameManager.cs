@@ -1,9 +1,10 @@
 using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 
 namespace TankAttack
 {
-    public class GameManager : MonoBehaviour
+    public class GameManager : MonoBehaviourPunCallbacks
     {
         public static GameManager Instance { get; private set; }
 
@@ -45,6 +46,16 @@ namespace TankAttack
             Vector3 pos = new Vector3(Random.Range(-100f, 100f), 10.0f, Random.Range(-100f, 100f));
             // 네트워크 탱크 생성
             PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);            
+        }
+
+        public override void OnPlayerEnteredRoom(Player newPlayer)
+        {
+            DisplayRoomInfo();
+        }
+
+        public override void OnPlayerLeftRoom(Player otherPlayer)
+        {
+            DisplayRoomInfo();
         }
     }
 }
