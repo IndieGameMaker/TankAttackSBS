@@ -28,7 +28,10 @@ namespace TankAttack.Lobby
 
         private void OnCreateRoomButtonClick()
         {
-            
+            string nickName = GetValidNickName();
+            string roomName = string.IsNullOrEmpty(_roomName.text) ? $"ROOM_{Random.Range(0, 1001)}" : _roomName.text;
+            // 이벤트 발행 요청
+            GameEvents.RaiseOnCreateRoomRequest(nickName, roomName);
         }
         
         // 닉네임 유효성 체크
