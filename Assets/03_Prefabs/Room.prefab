@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7426694148035822938}
   - component: {fileID: 1254209154743204010}
   - component: {fileID: 2748776572951561009}
+  - component: {fileID: 4688762632542317405}
   m_Layer: 5
   m_Name: Room
   m_TagString: Untagged
@@ -121,6 +122,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4688762632542317405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613915610757461126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0e10e4ef67e744a3897ff066b2b0080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomData
 --- !u!1 &1314293988377473582
 GameObject:
   m_ObjectHideFlags: 0
