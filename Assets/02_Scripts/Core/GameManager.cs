@@ -24,10 +24,20 @@ namespace TankAttack
         private void Start()
         {
             // 룸 이름 표기
-            UIManager.Instance.roomNameText.text = PhotonNetwork.CurrentRoom.Name;
+            DisplayRoomInfo();
             
             SpawnTank();
         }
+
+        private void DisplayRoomInfo()
+        {
+            var roomName = PhotonNetwork.CurrentRoom.Name;
+            var playerCount = PhotonNetwork.CurrentRoom.PlayerCount;
+            var maxPlayers = PhotonNetwork.CurrentRoom.MaxPlayers;
+            
+            UIManager.Instance.roomNameText.text = $"{roomName} ({playerCount}/{maxPlayers})";
+        }
+        
         
         private void SpawnTank()
         {
