@@ -15,6 +15,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     [SerializeField] private Transform _parentTr;
     
     private const string TankPrefabName = "Tank";
+    
+    // 룸 목록 관리용 딕셔너리
+    private Dictionary<string, GameObject> _roomDict = new Dictionary<string, GameObject>();
 
     private void Awake()
     {
