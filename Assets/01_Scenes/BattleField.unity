@@ -425,6 +425,7 @@ MonoBehaviour:
   reloadBar: {fileID: 482266609}
   distanceText: {fileID: 1726126849}
   nickNameText: {fileID: 1503172449}
+  roomNameText: {fileID: 1461192355}
   hpBar: {fileID: 2013708284}
 --- !u!4 &305697858
 Transform:

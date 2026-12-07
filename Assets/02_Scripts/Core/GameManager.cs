@@ -23,6 +23,9 @@ namespace TankAttack
 
         private void Start()
         {
+            // 룸 이름 표기
+            UIManager.Instance.roomNameText.text = PhotonNetwork.CurrentRoom.Name;
+            
             SpawnTank();
         }
         
