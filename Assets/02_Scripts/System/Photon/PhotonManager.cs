@@ -18,8 +18,30 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         //PhotonNetwork.NickName = _nickName;
         // 방장이 새로운 씬을 로딩하면 해당 룸에 있는 모든 클라이언트가 자동으로 해당 씬이 로딩
         PhotonNetwork.AutomaticallySyncScene = true;
-
+        
+        // 이벤트 구독
         GameEvents.OnLoginRequest += HandleLoginRequest;
+        GameEvents.OnCreateRoomRequest += HandleCreateRoomRequest;
+    }
+
+    private void OnDestroy()
+    {
+        GameEvents.OnLoginRequest -= HandleLoginRequest;
+        GameEvents.OnCreateRoomRequest -= HandleCreateRoomRequest;
+    }
+
+    private void HandleCreateRoomRequest(string nickName, string roomName)
+    {
+        PhotonNetwork.NickName = nickName;
+        
+        // 방 생성 옵션
+        var ro = new RoomOptions()
+        {
+            IsOpen = true,
+            IsVisible = true,
+            MaxPlayers = _maxPlayers
+        };
+        PhotonNetwork.CreateRoom(roomName, ro);
     }
 
     private void HandleLoginRequest(string nickName)
@@ -78,7 +100,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         Debug.Log(PhotonNetwork.CurrentRoom.PlayerCount);
         
         // 씬 로딩
-        if (PhotonNetwork.IsMasterClient)
+        // if (PhotonNetwork.IsMasterClient)
         {
             PhotonNetwork.LoadLevel("BattleField");
         }

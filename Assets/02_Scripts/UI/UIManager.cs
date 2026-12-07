@@ -15,6 +15,9 @@ namespace TankAttack.Lobby
         {
             _loginButton.onClick.AddListener(OnLoginButtonClick);
             _createRoomButton.onClick.AddListener(OnCreateRoomButtonClick);
+            
+            // 한번 저장된 닉네임 자동으로 표기
+            _nickName.text = PlayerPrefs.GetString("NICKNAME", "");
         }
 
         private void OnLoginButtonClick()
