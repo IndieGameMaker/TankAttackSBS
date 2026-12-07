@@ -117,7 +117,18 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         foreach (var room in roomList)
         {
-            Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+            // Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+            // 새로 생성된 룸일 경우
+            if (_roomDict.ContainsKey(room.Name) == false)
+            {
+                // 처음 생성된 룸의 버튼 생성
+                var _room = Instantiate(_roomPrefab, _parentTr);
+                _room.name = $"ROOM_{room.Name}";
+                
+                // 생성한 룸 인스턴스를 딕셔너리에 저장
+                _roomDict[room.Name] = _room; // 인덱서 방식으로 추가
+            }
+            
         }
     }
     
