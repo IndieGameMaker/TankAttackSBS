@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Photon.Pun;
 using Photon.Realtime;
@@ -9,6 +10,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 {
     [SerializeField] private string _gameVersion = "1.0";
     [SerializeField] private byte _maxPlayers = 20;
+
+    [SerializeField] private GameObject _roomPrefab;
+    [SerializeField] private Transform _parentTr;
     
     private const string TankPrefabName = "Tank";
 
@@ -106,5 +110,13 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         }
     }
 
+    public override void OnRoomListUpdate(List<RoomInfo> roomList)
+    {
+        foreach (var room in roomList)
+        {
+            Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+        }
+    }
+    
     #endregion
 }
