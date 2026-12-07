@@ -124,11 +124,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
                 // 처음 생성된 룸의 버튼 생성
                 var _room = Instantiate(_roomPrefab, _parentTr);
                 _room.name = $"ROOM_{room.Name}";
+                _room.GetComponent<RoomData>().RoomInfo = room;
                 
                 // 생성한 룸 인스턴스를 딕셔너리에 저장
                 _roomDict[room.Name] = _room; // 인덱서 방식으로 추가
             }
-            
         }
     }
     
