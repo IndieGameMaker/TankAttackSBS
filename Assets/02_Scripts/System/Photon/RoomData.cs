@@ -1,3 +1,4 @@
+using System;
 using Photon.Realtime;
 using TMPro;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace TankAttack
         [SerializeField] private TextMeshProUGUI _roomNameText;
 
         private RoomInfo _roomInfo;
+        private Button _joinButton;
         
         // 프로퍼티 선언
         public RoomInfo RoomInfo
@@ -20,7 +22,7 @@ namespace TankAttack
                 _roomInfo = value;
                 _roomNameText.text = $"{_roomInfo.Name} ({_roomInfo.PlayerCount}/{_roomInfo.MaxPlayers})";
                 // 버튼 클릭 이벤트
-                GetComponent<Button>().onClick.AddListener(() =>
+                _joinButton.onClick.AddListener(() =>
                 {
                     GameEvents.RaiseOnJoinRoomRequest(_roomInfo.Name);
                 });
@@ -30,6 +32,12 @@ namespace TankAttack
         private void Awake()
         {
             _roomNameText = GetComponentInChildren<TextMeshProUGUI>();
+            _joinButton = GetComponent<Button>();
+        }
+
+        private void OnDestroy()
+        {
+            _joinButton.onClick.RemoveAllListeners();
         }
     }
 }

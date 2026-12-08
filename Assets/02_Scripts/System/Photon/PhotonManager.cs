@@ -138,6 +138,13 @@ public class PhotonManager : MonoBehaviourPunCallbacks
                 // 생성한 룸 인스턴스를 딕셔너리에 저장
                 _roomDict[room.Name] = _room; // 인덱서 방식으로 추가
             }
+            else
+            {
+                if (_roomDict.TryGetValue(room.Name, out var tempRoom))
+                {
+                    tempRoom.GetComponent<RoomData>().RoomInfo = room;
+                }
+            }
         }
     }
     
