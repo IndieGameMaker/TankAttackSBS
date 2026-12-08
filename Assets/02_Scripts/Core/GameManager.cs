@@ -1,6 +1,8 @@
 using Photon.Pun;
 using Photon.Realtime;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace TankAttack
 {
@@ -9,6 +11,8 @@ namespace TankAttack
         public static GameManager Instance { get; private set; }
 
         private const string TankPrefabName = "Tank";
+        
+        [SerializeField] private Button _leaveRoomButton;
         
         private void Awake()
         {
@@ -22,11 +26,36 @@ namespace TankAttack
             }
         }
 
+        public override void OnEnable()
+        {
+            base.OnEnable();
+            _leaveRoomButton.onClick.AddListener(RequestExitRoom);
+        }
+
+        private void RequestExitRoom()
+        {
+            PhotonNetwork.LeaveRoom();
+        }
+
+        // 해당 클라이언트의 데이터를 초기화 후 호출되는 콜백 => 로비로 이동가능하는 의미
+        public override void OnLeftRoom()
+        {
+           Cursor.lockState = CursorLockMode.None;
+           Cursor.visible = true;
+
+           SceneManager.LoadScene("01_Scenes/Lobby");
+        }
+
+        public override void OnDisable()
+        {
+            base.OnDisable();
+            _leaveRoomButton.onClick.RemoveAllListeners();
+        }
+        
         private void Start()
         {
             // 룸 이름 표기
             DisplayRoomInfo();
-            
             SpawnTank();
         }
 
