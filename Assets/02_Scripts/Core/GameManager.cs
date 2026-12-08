@@ -31,6 +31,12 @@ namespace TankAttack
             base.OnEnable();
             _leaveRoomButton.onClick.AddListener(RequestExitRoom);
         }
+        
+        public override void OnDisable()
+        {
+            base.OnDisable();
+            _leaveRoomButton.onClick.RemoveAllListeners();
+        }
 
         private void RequestExitRoom()
         {
@@ -44,12 +50,6 @@ namespace TankAttack
            Cursor.visible = true;
 
            SceneManager.LoadScene("01_Scenes/Lobby");
-        }
-
-        public override void OnDisable()
-        {
-            base.OnDisable();
-            _leaveRoomButton.onClick.RemoveAllListeners();
         }
         
         private void Start()
