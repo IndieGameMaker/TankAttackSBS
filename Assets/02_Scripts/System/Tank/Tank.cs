@@ -49,8 +49,8 @@ namespace TankAttack
             // 시네머신 카메라 설정
             FindAnyObjectByType<CinemachineCamera>().Follow = transform;
 
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;              
+            // Cursor.lockState = CursorLockMode.Locked;
+            // Cursor.visible = false;              
             
             // Local Player NickName 설정
             UIManager.Instance.SetLocalPlayerNickName(photonView.Owner.NickName);

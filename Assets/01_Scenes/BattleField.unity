@@ -196,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2906b91bdeddd466184ad105068a7fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TankAttack.GameManager
+  _leaveRoomButton: {fileID: 749503591}
 --- !u!4 &58558505
 Transform:
   m_ObjectHideFlags: 0
