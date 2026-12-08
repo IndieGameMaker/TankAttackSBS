@@ -1,6 +1,7 @@
 using Photon.Realtime;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TankAttack
 {
@@ -18,6 +19,11 @@ namespace TankAttack
             {
                 _roomInfo = value;
                 _roomNameText.text = $"{_roomInfo.Name} ({_roomInfo.PlayerCount}/{_roomInfo.MaxPlayers})";
+                // 버튼 클릭 이벤트
+                GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    GameEvents.RaiseOnJoinRoomRequest(_roomInfo.Name);
+                });
             }
         }
         

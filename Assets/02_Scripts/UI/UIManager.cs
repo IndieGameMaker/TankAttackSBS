@@ -6,11 +6,17 @@ namespace TankAttack.Lobby
 {
     public class UIManager : MonoBehaviour
     {
+        public static UIManager Instance;
         [SerializeField] private TMP_InputField _nickName;
         [SerializeField] private TMP_InputField _roomName;
         [SerializeField] private Button _loginButton;
         [SerializeField] private Button _createRoomButton;
 
+        private void Awake()
+        {
+            Instance = this;
+        }
+        
         private void Start()
         {
             _loginButton.onClick.AddListener(OnLoginButtonClick);
@@ -35,7 +41,7 @@ namespace TankAttack.Lobby
         }
         
         // 닉네임 유효성 체크
-        private string GetValidNickName()
+        public string GetValidNickName()
         {
             string nickName = string.IsNullOrEmpty(_nickName.text) 
                                 ? $"PLAYER_{Random.Range(0, 1001):0000}" 

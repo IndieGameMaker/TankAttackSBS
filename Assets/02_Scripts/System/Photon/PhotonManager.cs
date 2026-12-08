@@ -29,12 +29,19 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         // 이벤트 구독
         GameEvents.OnLoginRequest += HandleLoginRequest;
         GameEvents.OnCreateRoomRequest += HandleCreateRoomRequest;
+        GameEvents.OnJoinRoomRequest += HandleJoinRoomRequest;
     }
 
     private void OnDestroy()
     {
         GameEvents.OnLoginRequest -= HandleLoginRequest;
         GameEvents.OnCreateRoomRequest -= HandleCreateRoomRequest;
+        GameEvents.OnJoinRoomRequest -= HandleJoinRoomRequest;
+    }
+
+    private void HandleJoinRoomRequest(string obj)
+    {
+        
     }
 
     private void HandleCreateRoomRequest(string nickName, string roomName)
