@@ -126,7 +126,17 @@ public class PhotonManager : MonoBehaviourPunCallbacks
     {
         foreach (var room in roomList)
         {
-            // Debug.Log($"Room Name: {room.Name} PlayerCount: {room.PlayerCount}");
+            // 사라진 룸 제거
+            if (room.RemovedFromList)
+            {
+                if (_roomDict.TryGetValue(room.Name, out var tempRoom))
+                {
+                    Destroy(tempRoom);
+                    _roomDict.Remove(room.Name);
+                }
+                continue;
+            }
+            
             // 새로 생성된 룸일 경우
             if (_roomDict.ContainsKey(room.Name) == false)
             {
