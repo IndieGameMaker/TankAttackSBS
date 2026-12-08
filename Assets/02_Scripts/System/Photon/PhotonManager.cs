@@ -39,9 +39,11 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         GameEvents.OnJoinRoomRequest -= HandleJoinRoomRequest;
     }
 
-    private void HandleJoinRoomRequest(string obj)
+    private void HandleJoinRoomRequest(string roomName)
     {
-        
+        var nickName = TankAttack.Lobby.UIManager.Instance.GetValidNickName();
+        PhotonNetwork.NickName = nickName;
+        PhotonNetwork.JoinRoom(roomName);
     }
 
     private void HandleCreateRoomRequest(string nickName, string roomName)
