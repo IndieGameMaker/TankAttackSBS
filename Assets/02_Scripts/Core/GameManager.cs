@@ -1,3 +1,4 @@
+using System.Collections;
 using Photon.Pun;
 using Photon.Realtime;
 using TMPro;
@@ -15,6 +16,9 @@ namespace TankAttack
         
         [SerializeField] private Button _leaveRoomButton;
         [SerializeField] private TextMeshProUGUI _playerListText;
+
+        #region Unity CallBacks
+
         
         private void Awake()
         {
@@ -27,7 +31,21 @@ namespace TankAttack
                 Destroy(gameObject);
             }
         }
-
+        private IEnumerator Start()
+        {
+            // PhotonNetwork.IsMessageQueueRunning = false;
+            // 씬 로딩
+            // PhotonNetwork.IsMessageQueueRunning = true;
+            yield return new WaitForSeconds(0.2f);
+            
+            // 룸 이름 표기
+            DisplayRoomInfo();
+            // 접속자 리스트 표기
+            DisplayPlayerList();
+            
+            SpawnTank();
+        }
+        
         public override void OnEnable()
         {
             base.OnEnable();
@@ -39,7 +57,8 @@ namespace TankAttack
             base.OnDisable();
             _leaveRoomButton.onClick.RemoveAllListeners();
         }
-
+        #endregion
+        
         private void RequestExitRoom()
         {
             PhotonNetwork.LeaveRoom();
@@ -67,12 +86,7 @@ namespace TankAttack
             _playerListText.text = playerList;
         }        
         
-        private void Start()
-        {
-            // 룸 이름 표기
-            DisplayRoomInfo();
-            SpawnTank();
-        }
+
 
         private void DisplayRoomInfo()
         {
@@ -95,11 +109,15 @@ namespace TankAttack
         public override void OnPlayerEnteredRoom(Player newPlayer)
         {
             DisplayRoomInfo();
+            // 접속자 리스트 표기
+            DisplayPlayerList();            
         }
 
         public override void OnPlayerLeftRoom(Player otherPlayer)
         {
             DisplayRoomInfo();
+            // 접속자 리스트 표기
+            DisplayPlayerList();            
         }
     }
 }
