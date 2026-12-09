@@ -16,6 +16,7 @@ namespace TankAttack
         
         [SerializeField] private Button _leaveRoomButton;
         [SerializeField] private TextMeshProUGUI _playerListText;
+        [SerializeField] private TextMeshProUGUI _messageListText;
 
         #region Unity CallBacks
 
@@ -106,18 +107,28 @@ namespace TankAttack
             PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);            
         }
 
+        [PunRPC]
+        private void DisplayMessage(string msg)
+        {
+            _messageListText.text += $"{msg}\n";
+        }
+        
         public override void OnPlayerEnteredRoom(Player newPlayer)
         {
             DisplayRoomInfo();
             // 접속자 리스트 표기
-            DisplayPlayerList();            
+            DisplayPlayerList();
+            string msg = $"<color=#00ff00>[{newPlayer.NickName}]</color>님이 입장했습니다.";
+            DisplayMessage(msg);
         }
 
         public override void OnPlayerLeftRoom(Player otherPlayer)
         {
             DisplayRoomInfo();
             // 접속자 리스트 표기
-            DisplayPlayerList();            
+            DisplayPlayerList();
+            string msg = $"<color=#ff0000>[{otherPlayer.NickName}]</color>님이 퇴장했습니다.";
+            DisplayMessage(msg);
         }
     }
 }
