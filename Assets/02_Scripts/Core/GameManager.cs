@@ -57,8 +57,8 @@ namespace TankAttack
             string msgText = $"<color=#00ff00>[{PhotonNetwork.NickName}]</color>: {msg}";
             SendMessageByRPC(msgText);
 
-            _chatMessageInput.text = "";
-            _chatMessageInput.ActivateInputField();
+            _chatMessageInput.text = ""; // 입력필드 삭제
+            _chatMessageInput.ActivateInputField(); // 포커스
         }
 
         public override void OnEnable()

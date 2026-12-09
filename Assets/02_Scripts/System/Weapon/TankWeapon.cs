@@ -2,6 +2,7 @@ using System.Collections;
 using Photon.Pun;
 using UnityEngine;
 using Unity.Cinemachine;
+using UnityEngine.EventSystems;
 
 /*
  * RPC (Remote Procedure Call)
@@ -45,9 +46,20 @@ namespace TankAttack
             _inputManager.OnFireInput -= FireAction;
         }
 
+        private bool _isPointerOverUI;
+
+        private void Update()
+        {
+            if (!_isMine) return;
+            _isPointerOverUI = EventSystem.current.IsPointerOverGameObject();
+        }
+        
         // RPC 호출
         private void FireAction()
         {
+            // UI 위에 있을 때 공격 중지
+            if (_isPointerOverUI) return;    
+            
             if (_isMine && !_isReloading)
             {
                 // Fire(); // 로컬 메서드를 호출
