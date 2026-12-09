@@ -17,6 +17,8 @@ namespace TankAttack
         [SerializeField] private Button _leaveRoomButton;
         [SerializeField] private TextMeshProUGUI _playerListText;
         [SerializeField] private TextMeshProUGUI _messageListText;
+        [SerializeField] private TMP_InputField _chatMessageInput;
+        [SerializeField] private Button _sendMessageButton;
 
         #region Unity CallBacks
 
@@ -34,6 +36,8 @@ namespace TankAttack
         }
         private IEnumerator Start()
         {
+            _chatMessageInput.onSubmit.AddListener(OnSendMessage);
+            _sendMessageButton.onClick.AddListener(() => OnSendMessage(_chatMessageInput.text));
             // PhotonNetwork.IsMessageQueueRunning = false;
             // 씬 로딩
             // PhotonNetwork.IsMessageQueueRunning = true;
@@ -46,7 +50,17 @@ namespace TankAttack
             
             SpawnTank();
         }
-        
+
+        private void OnSendMessage(string msg)
+        {
+            if (string.IsNullOrEmpty(msg)) return;
+            string msgText = $"<color=#00ff00>[{PhotonNetwork.NickName}]</color>: {msg}";
+            SendMessageByRPC(msgText);
+
+            _chatMessageInput.text = "";
+            _chatMessageInput.ActivateInputField();
+        }
+
         public override void OnEnable()
         {
             base.OnEnable();
