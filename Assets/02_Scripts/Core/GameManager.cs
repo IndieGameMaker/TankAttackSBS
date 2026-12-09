@@ -130,8 +130,6 @@ namespace TankAttack
             DisplayRoomInfo();
             // 접속자 리스트 표기
             DisplayPlayerList();
-            string msg = $"<color=#00ff00>[{newPlayer.NickName}]</color>님이 입장했습니다.";
-            DisplayMessage(msg);
         }
 
         public override void OnPlayerLeftRoom(Player otherPlayer)
@@ -139,8 +137,6 @@ namespace TankAttack
             DisplayRoomInfo();
             // 접속자 리스트 표기
             DisplayPlayerList();
-            string msg = $"<color=#ff0000>[{otherPlayer.NickName}]</color>님이 퇴장했습니다.";
-            DisplayMessage(msg);
         }
     }
 }
