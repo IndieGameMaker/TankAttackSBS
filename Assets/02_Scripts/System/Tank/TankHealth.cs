@@ -84,6 +84,12 @@ namespace TankAttack
         private void Die(int actorNumber)
         {
             // Debug.Log($"사망 : {actorNumber}");
+            var attacker = PhotonNetwork.CurrentRoom.GetPlayer(actorNumber);
+            string msg = $"[<color=#0000ff>{photonView.Owner.NickName}</color>]님이 " +
+                         $"[<color=#ff0000>{attacker.NickName}</color>]에게 파괴되었습니다.";
+
+            if (_isMine) GameManager.Instance.SendMessageByRPC(msg);
+            
             OnDie?.Invoke();
             
             SetTankVisible(false);
