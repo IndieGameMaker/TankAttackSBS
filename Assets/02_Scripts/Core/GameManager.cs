@@ -1,5 +1,6 @@
 using Photon.Pun;
 using Photon.Realtime;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -13,6 +14,7 @@ namespace TankAttack
         private const string TankPrefabName = "Tank";
         
         [SerializeField] private Button _leaveRoomButton;
+        [SerializeField] private TextMeshProUGUI _playerListText;
         
         private void Awake()
         {
@@ -51,6 +53,19 @@ namespace TankAttack
 
            SceneManager.LoadScene("01_Scenes/Lobby");
         }
+        
+        private void DisplayPlayerList()
+        {
+            string playerList = "";
+            
+            foreach (var player in PhotonNetwork.PlayerList)
+            {
+                string _color = player.IsMasterClient ? "#ff0000" : "#00ff00";
+               playerList += $"<color={_color}>{player.NickName}</color>\n";
+            }
+            
+            _playerListText.text = playerList;
+        }        
         
         private void Start()
         {

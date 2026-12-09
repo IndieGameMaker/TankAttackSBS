@@ -21,6 +21,8 @@ namespace TankAttack
             {
                 _roomInfo = value;
                 _roomNameText.text = $"{_roomInfo.Name} ({_roomInfo.PlayerCount}/{_roomInfo.MaxPlayers})";
+                
+                _joinButton.onClick.RemoveAllListeners();
                 // 버튼 클릭 이벤트
                 _joinButton.onClick.AddListener(() =>
                 {

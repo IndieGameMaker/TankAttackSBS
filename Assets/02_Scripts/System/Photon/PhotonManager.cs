@@ -4,6 +4,7 @@ using UnityEngine;
 using Photon.Pun;
 using Photon.Realtime;
 using TankAttack;
+using TMPro;
 using Random = UnityEngine.Random;
 
 public class PhotonManager : MonoBehaviourPunCallbacks
@@ -13,6 +14,7 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
     [SerializeField] private GameObject _roomPrefab;
     [SerializeField] private Transform _parentTr;
+
     
     private const string TankPrefabName = "Tank";
     
@@ -39,6 +41,9 @@ public class PhotonManager : MonoBehaviourPunCallbacks
         GameEvents.OnJoinRoomRequest -= HandleJoinRoomRequest;
     }
 
+
+    
+    
     private void HandleJoinRoomRequest(string roomName)
     {
         var nickName = TankAttack.Lobby.UIManager.Instance.GetValidNickName();
@@ -68,6 +73,8 @@ public class PhotonManager : MonoBehaviourPunCallbacks
 
     private void Start()
     {
+        if (PhotonNetwork.IsConnected) return;
+        
         // 포톤 서버에 접속 요청
         PhotonNetwork.ConnectUsingSettings();
     }
