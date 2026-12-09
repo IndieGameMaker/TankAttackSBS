@@ -71,6 +71,12 @@ namespace TankAttack
            Cursor.lockState = CursorLockMode.None;
            Cursor.visible = true;
 
+           if (photonView.IsMine)
+           {
+               string msg = $"<color=#00ff00>[{PhotonNetwork.NickName}]</color>님이 퇴장했습니다.";
+               SendMessageByRPC(msg);
+           }
+
            SceneManager.LoadScene("01_Scenes/Lobby");
         }
         
@@ -107,6 +113,12 @@ namespace TankAttack
             PhotonNetwork.Instantiate(TankPrefabName, pos, Quaternion.identity);            
         }
 
+        // RPC를 호출하는 레퍼 메서드
+        public void SendMessageByRPC(string msg)
+        {
+            photonView.RPC(nameof(DisplayMessage), RpcTarget.AllBufferedViaServer, msg);
+        }
+        
         [PunRPC]
         private void DisplayMessage(string msg)
         {

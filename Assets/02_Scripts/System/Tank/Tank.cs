@@ -57,6 +57,10 @@ namespace TankAttack
             
             // 엔진음 시작
             AudioManager.Instance.StartEngineSound();
+            
+            // 룸 입장 메시지 송신
+            string msg = $"<color=#00ff00>[{PhotonNetwork.NickName}]</color>님이 입장했습니다.";
+            GameManager.Instance.SendMessageByRPC(msg);
         }
 
         private void InitTankIdentity()
